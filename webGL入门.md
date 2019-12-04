@@ -216,11 +216,11 @@ gl.uniform4f(u_FragColor,rgba[0],rgba[1],rgba[2],rgba[3]);
 5. 开启attribute变量 gl.enableVertexAttribArray(location)
 
 #### 类型化数组Float32Array等
-.get(index) 获取第index个元素值
-.set(index, value) 设置第index个元素值的value
-.set(array, offset) 从第offset个元素开始将数组array中的值填充进去
-.length 数组的长度
-.BYTES_PER_ELEMENT 数组中每个元素所占的字节数
+- .get(index) 获取第index个元素值
+- .set(index, value) 设置第index个元素值的value
+- .set(array, offset) 从第offset个元素开始将数组array中的值填充进去
+- .length 数组的长度
+- .BYTES_PER_ELEMENT 数组中每个元素所占的字节数
 
 ```js
 //创建3个顶点，三角形。用到类型化数组
