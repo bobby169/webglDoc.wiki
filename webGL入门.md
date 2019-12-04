@@ -42,6 +42,7 @@ WebGL的技术规范继承自免费开源的OpenGL标准，OpenGL ES 2.0基于**
 **程序对象**：程序对象是管理着色器对象的容器。WebGL中，一个程序对象必须包含一个顶点着色器和一个片元着色器
 
 ```js
+// 需要将字符串形式的着色器从js传给WebGL系统，并建立着色器
 //直接用GLSL着色器语言进行修改
 const VSHADER_SOURCE =
     `void main() {
@@ -49,6 +50,7 @@ const VSHADER_SOURCE =
       gl_PointSize = 10.0;                   // Set the point size
     }`;
 
+// 片元着色器接收到的是经过光栅化处理后的片元值
 const FSHADER_SOURCE =
     `void main() {
        gl_FragColor = vec4(1.0, 0.0, 0.0, 1.0); // Set the point color
