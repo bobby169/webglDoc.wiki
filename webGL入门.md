@@ -243,7 +243,7 @@ var a_Position = gl.getAttribLocation(gl.program, 'a_Position');
 // 而gl.vertexAttributePointer方法可以一次性将大量整个顶点数据一次性分配给一个attribute变量
 gl.vertexAttribPointer(a_Position, 2, gl.FLOAT, false, 0, 0);
 
-// 开启attribute变量，与缓存区对象建立连接
+// 开启attribute变量，与缓存区对象建立连接（为了使顶点着色器能够访问缓冲区内的数据，需要开启。缓冲区和attribute变量之间连接真正建立）
 gl.enableVertexAttribArray(a_Position);
 ```
 ### 创建各种形状示例
@@ -353,6 +353,10 @@ gl.drawArrays(gl.LINES, 0, 2);
 //gl.drawArrays(gl.TRIANGLE_FAN, 0, 4);
 
 ```
+#### gl.drawArrays(mode, first, count) 执行顶点着色器，按照mode参数指定的方式绘制图形
+- `mode` 指定绘制的方式，形状
+- `first` 指定从哪个顶点开始绘制(整数型)
+- `count` 指定绘制需要用到多少个顶点（整数型）
 
 ## 矩阵变换（平移、旋转、缩放）
 
