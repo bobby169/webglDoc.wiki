@@ -181,6 +181,9 @@ gl.vertexAttrib3f(a_Position,0.0,0.0,0.0); //省略了第4个分量，第4个分
 2. 用这个uniform变量向gl_FragColor赋值
 3. 将颜色数据从js传给该uniform变量
 
+#### uniform变量（一致的、不变的数据）
+向顶点着色器用attribute变量传数据，不过，只有顶点着色器才能用attribute变量，使用片元着色器时，就要用uniform变量。或者用varying变量
+
 ##### gl.getUniformLocation(program,name)
 获取指定名称为uniform变量的存储位置
 
