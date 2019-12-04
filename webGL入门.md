@@ -172,7 +172,7 @@ gl.drawArrays(gl.POINTS, 0, 1);
 var a_Position = gl.getAttribLocation(gl.program,'a_Position');
 
 //将顶点位置传输给attribute变量
-gl.vertexAttrib3f(a_Position,0.0,0.0,0.0);
+gl.vertexAttrib3f(a_Position,0.0,0.0,0.0); //省略了第4个分量，第4个分量默认为1.0
 ```
 
 #### 改变顶点颜色
