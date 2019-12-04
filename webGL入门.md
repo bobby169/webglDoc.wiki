@@ -45,7 +45,7 @@ WebGL的技术规范继承自免费开源的OpenGL标准，OpenGL ES 2.0基于**
 
 ```js
 // 需要将字符串形式的着色器从js传给WebGL系统，并建立着色器
-//直接用GLSL着色器语言进行修改
+// 直接用GLSL着色器语言进行修改
 const VSHADER_SOURCE =
     `void main() {
       gl_Position = vec4(0.0, 0.0, 0.0, 1.0); // Set the vertex coordinates of the point
@@ -79,41 +79,41 @@ let canvas = document.getElementById('webgl');
 let gl = canvas.getContext('webgl');
 //let gl = canvas.getContext('experimental-webgl');
 
-//创建顶点着色器对象
+// 创建顶点着色器对象
 let vertShader = gl.createShader(gl.VERTEX_SHADER);
-//向着色器对象中填充着色器程序的源代码
+// 向着色器对象中填充着色器程序的源代码
 gl.shaderSource(vertShader, VSHADER_SOURCE);
-//编译着色器
+// 编译着色器
 gl.compileShader(vertShader);
 
-//创建片元着色器对象
+// 创建片元着色器对象
 let fragShader = gl.createShader(gl.FRAGMENT_SHADER);
 gl.shaderSource(fragShader, FSHADER_SOURCE);
 gl.compileShader(fragShader);
 
 
-//创建程序对象
+// 创建程序对象
 let shaderProgram = gl.createProgram();
 gl.program = shaderProgram;
-//为程序对象分配着色器
+// 为程序对象分配着色器
 gl.attachShader(shaderProgram, vertShader);
 gl.attachShader(shaderProgram, fragShader);
 
-//连接程序对象
+// 连接程序对象
 gl.linkProgram(shaderProgram);
-//使用程序对象
+// 使用程序对象
 gl.useProgram(shaderProgram);
 
-//获取由name参数指定的attribute变量的存储地址
-//let a_Position = gl.getAttribLocation(gl.program, 'a_Position');
-//将数据(v0,v1,v2,v3)传递由location参数指定的attribute变量
-//gl.vertexAttrib3f(a_Position, 0.0, 0.0, 0.0);
+// 获取由name参数指定的attribute变量的存储地址
+// let a_Position = gl.getAttribLocation(gl.program, 'a_Position');
+// 将数据(v0,v1,v2,v3)传递由location参数指定的attribute变量
+// gl.vertexAttrib3f(a_Position, 0.0, 0.0, 0.0);
 
-//let u_FragColor = gl.getUniformLocation(gl.program, 'u_FragColor');
-//gl.uniform4f(u_FragColor, 0.0, 1.0, 0.0, 1.0);//绿色
-//gl.uniform4f(u_FragColor, 1.0, 0.0, 0.0, 1.0);//红色
+// let u_FragColor = gl.getUniformLocation(gl.program, 'u_FragColor');
+// gl.uniform4f(u_FragColor, 0.0, 1.0, 0.0, 1.0);//绿色
+// gl.uniform4f(u_FragColor, 1.0, 0.0, 0.0, 1.0);//红色
 
-//清空绘图区之前的颜色
+// 清空绘图区之前的颜色
 gl.clearColor(0.0, 0.0, 0.0, 1.0);
 
 // Clear <canvas>
@@ -168,10 +168,10 @@ gl.drawArrays(gl.POINTS, 0, 1);
 将数据(v0,v1,v2,v3)传递由location参数指定的attribute变量
 
 ```js
-//获取attribute变量的存储位置
+// 获取attribute变量的存储位置
 var a_Position = gl.getAttribLocation(gl.program,'a_Position');
 
-//将顶点位置传输给attribute变量
+// 将顶点位置传输给attribute变量
 gl.vertexAttrib3f(a_Position,0.0,0.0,0.0); //省略了第4个分量，第4个分量默认为1.0
 ```
 
@@ -194,10 +194,10 @@ gl.vertexAttrib3f(a_Position,0.0,0.0,0.0); //省略了第4个分量，第4个分
 将数据(v0,v1,v2,v3)传输给由location参数指定的uniform变量
 
 ```js
-//获取u_FragColor变量的存储位置
+// 获取u_FragColor变量的存储位置
 var u_FragColor = gl.getUniformLocation(gl.program,'u_FragColor');
 
-//将点的颜色传输到u_FragColor变量中
+// 将点的颜色传输到u_FragColor变量中
 gl.uniform4f(u_FragColor,rgba[0],rgba[1],rgba[2],rgba[3]);
 ```
 
@@ -223,26 +223,27 @@ gl.uniform4f(u_FragColor,rgba[0],rgba[1],rgba[2],rgba[3]);
 - .BYTES_PER_ELEMENT 数组中每个元素所占的字节数
 
 ```js
-//创建3个顶点，三角形。用到类型化数组
+// 创建3个顶点，三角形。用到类型化数组
 var vertices = new Float32Array([
     0.0, 0.5,   -0.5, -0.5,   0.5, -0.5
 ]);
 var n = 3; // The number of vertices
 
-//创建缓冲区对象
+// 创建缓冲区对象
 var vertexBuffer = gl.createBuffer();
 
-//将缓冲区对象绑定到目标
+// 将缓冲区对象绑定到目标
 gl.bindBuffer(gl.ARRAY_BUFFER, vertexBuffer);
-//向缓冲区对象中写入数据
+// 向缓冲区对象中写入数据
 gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.STATIC_DRAW);
 
 var a_Position = gl.getAttribLocation(gl.program, 'a_Position');
 
-//将缓冲区对象分配给a_Position变量
+// 将缓冲区对象分配给a_Position变量，gl.vertexAttrib[1234]f系列函数为attribute变量分配值，只能分配一个值。
+// 而gl.vertexAttributePointer方法可以一次性将大量整个顶点数据一次性分配给一个attribute变量
 gl.vertexAttribPointer(a_Position, 2, gl.FLOAT, false, 0, 0);
 
-//开启attribute变量，与缓存区对象建立连接
+// 开启attribute变量，与缓存区对象建立连接
 gl.enableVertexAttribArray(a_Position);
 ```
 ### 创建各种形状示例
@@ -268,29 +269,29 @@ let canvas = document.getElementById('webgl');
 let gl = canvas.getContext('webgl');
 //let gl = canvas.getContext('experimental-webgl');
 
-//创建顶点着色器对象
+// 创建顶点着色器对象
 let vertShader = gl.createShader(gl.VERTEX_SHADER);
-//向着色器对象中填充着色器程序的源代码
+// 向着色器对象中填充着色器程序的源代码
 gl.shaderSource(vertShader, VSHADER_SOURCE);
-//编译着色器
+// 编译着色器
 gl.compileShader(vertShader);
 
-//创建片元着色器对象
+// 创建片元着色器对象
 let fragShader = gl.createShader(gl.FRAGMENT_SHADER);
 gl.shaderSource(fragShader, FSHADER_SOURCE);
 gl.compileShader(fragShader);
 
 
-//创建程序对象
+// 创建程序对象
 let shaderProgram = gl.createProgram();
 gl.program = shaderProgram;
 //为程序对象分配着色器
 gl.attachShader(shaderProgram, vertShader);
 gl.attachShader(shaderProgram, fragShader);
 
-//连接程序对象
+// 连接程序对象
 gl.linkProgram(shaderProgram);
-//使用程序对象
+// 使用程序对象
 gl.useProgram(shaderProgram);
 
 
@@ -311,9 +312,9 @@ gl.bindBuffer(gl.ARRAY_BUFFER, vertexBuffer);
 //gl.bufferData(gl.ARRAY_BUFFER, vertices_triangles, gl.STATIC_DRAW);
 gl.bufferData(gl.ARRAY_BUFFER, vertices_triangles_strip, gl.STATIC_DRAW);
 
-//获取由name参数指定的attribute变量的存储地址
+// 获取由name参数指定的attribute变量的存储地址
 let a_Position = gl.getAttribLocation(gl.program, 'a_Position');
-//将数据(v0,v1,v2,v3)传递由location参数指定的attribute变量
+// 将数据(v0,v1,v2,v3)传递由location参数指定的attribute变量
 gl.vertexAttrib3f(a_Position, 0.0, 0.0, 0.0);
 
 let u_FragColor = gl.getUniformLocation(gl.program, 'u_FragColor');
@@ -327,19 +328,19 @@ gl.vertexAttribPointer(a_Position, 2, gl.FLOAT, false, 0, 0);
 // Enable the assignment to a_Position variable
 gl.enableVertexAttribArray(a_Position);
 
-//清空绘图区之前的颜色
+// 清空绘图区之前的颜色
 gl.clearColor(0.0, 0.0, 0.0, 1.0);
 
 // Clear <canvas>
 gl.clear(gl.COLOR_BUFFER_BIT);
 
-//画一条线
+// 画一条线
 gl.drawArrays(gl.LINES, 0, 2);
 
-//画一条系列相连的线
+// 画一条系列相连的线
 //gl.drawArrays(gl.LINE_STRIP, 0, 4);
 
-//画一条系列相连且首尾相连的线
+// 画一条系列相连且首尾相连的线
 //gl.drawArrays(gl.LINE_LOOP, 0, 4);
 
 //画一个三角形
@@ -394,29 +395,29 @@ let canvas = document.getElementById('webgl');
 let gl = canvas.getContext('webgl');
 //let gl = canvas.getContext('experimental-webgl');
 
-//创建顶点着色器对象
+// 创建顶点着色器对象
 let vertShader = gl.createShader(gl.VERTEX_SHADER);
-//向着色器对象中填充着色器程序的源代码
+// 向着色器对象中填充着色器程序的源代码
 gl.shaderSource(vertShader, VSHADER_SOURCE);
-//编译着色器
+// 编译着色器
 gl.compileShader(vertShader);
 
-//创建片元着色器对象
+// 创建片元着色器对象
 let fragShader = gl.createShader(gl.FRAGMENT_SHADER);
 gl.shaderSource(fragShader, FSHADER_SOURCE);
 gl.compileShader(fragShader);
 
 
-//创建程序对象
+// 创建程序对象
 let shaderProgram = gl.createProgram();
 gl.program = shaderProgram;
-//为程序对象分配着色器
+// 为程序对象分配着色器
 gl.attachShader(shaderProgram, vertShader);
 gl.attachShader(shaderProgram, fragShader);
 
-//连接程序对象
+// 连接程序对象
 gl.linkProgram(shaderProgram);
-//使用程序对象
+// 使用程序对象
 gl.useProgram(shaderProgram);
 
 
