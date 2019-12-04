@@ -209,11 +209,11 @@ gl.uniform4f(u_FragColor,rgba[0],rgba[1],rgba[2],rgba[3]);
 **缓冲区对象**（buffer object）可以一次性向着色器传入多个顶点数据。缓冲区对象是WebGL系统中的一块内存区域，我们可以一次性地向缓冲区对象中填充大量的顶点数据，然后将这些数据保存在其中，供顶点着色器使用。
 
 使用缓冲区对象向顶点着色器传入多个顶点的数据，要下面五个步骤
-1. 创建缓冲区对象gl.createBuffer()
-2. 绑定缓冲区对象gl.bindBuffer(target,buffer)
-3. 将数据写入缓冲区对象gl.bufferData(<target>:gl.ARRAY_BUFFER,<data>:vertices,<usage>:gl.STATIC_DRAW)
-4. 将缓冲区对象分配给一个attribute变量gl.vertexAttribPointer(location,size,normalized,stride,offset)
-5. 开启attribute变量gl.enableVertexAttribArray(location)
+1. 创建缓冲区对象 gl.createBuffer()
+2. 绑定缓冲区对象 gl.bindBuffer(target,buffer)
+3. 将数据写入缓冲区对象 gl.bufferData(<target>:gl.ARRAY_BUFFER,<data>:vertices,<usage>:gl.STATIC_DRAW)
+4. 将缓冲区对象分配给一个attribute变量 gl.vertexAttribPointer(location,size,normalized,stride,offset)
+5. 开启attribute变量 gl.enableVertexAttribArray(location)
 
 ```js
 //创建3个顶点，三角形。用到类型化数组
