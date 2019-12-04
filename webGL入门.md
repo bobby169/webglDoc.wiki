@@ -184,7 +184,7 @@ gl.vertexAttrib3f(a_Position,0.0,0.0,0.0); //省略了第4个分量，第4个分
 ##### gl.getUniformLocation(program,name)
 获取指定名称为uniform变量的存储位置
 
-##### gl.uniform1f(location,v0)
+##### gl.uniform1f(location,v0) // 1为分量参数个数，f为float
 ##### gl.uniform2f(location,v0,v1)
 ##### gl.uniform3f(location,v0,v1,v2)
 ##### gl.uniform4f(location,v0,v1,v2,v3)
