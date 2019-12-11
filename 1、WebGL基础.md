@@ -38,10 +38,10 @@ WebGL的技术规范继承自免费开源的OpenGL标准，OpenGL ES 2.0基于**
 
 1. 创建着色器对象(gl.createShader())
 2. 向着色器对象中填充着色器程序的源代码（gl.shaderSource()）
-3. 编译着色器（gl.compileShader()）
+3. 编译着色器，二进制（gl.compileShader()）
 4. 创建程序对象（gl.createProgram()）
 5. 为程序对象分配着色器（gl.attachShader()）
-6. 连接程序对象（gl.linkProgram()）
+6. 连接顶点和片元着色器程序对象（gl.linkProgram()）
 7. 使用程序对象（gl.useProgram()）
 
 **着色器对象**：着色器对象管理一个顶点着色器或一个片元着色器。每一个着色器都有一个着色器对象
