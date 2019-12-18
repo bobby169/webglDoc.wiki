@@ -142,9 +142,11 @@ gl.drawArrays(gl.POINTS, 0, 1);
 
 用背景色填充，擦除已经绘制的内容。即用之前指定的背景色清空绘图区域。
 
-##### gl.drawArray(<model>:gl.POINTS,<first>:0,<count>:1)
+##### gl.drawArray(mode, first, count)
 
-可以绘制各种图形
+执行顶点着色器，按照`mode`参数指定的方式绘制图形
+
+参数 `mode`可以绘制各种图形,接受以下常量
 - gl.POINTS 一系列点
 - gl.LINES 一系列单独的线段
 - gl.LINE_STRIP 一系列连接的线段
@@ -152,6 +154,24 @@ gl.drawArrays(gl.POINTS, 0, 1);
 - gl.TRIANGLES 一系列单独的三角形
 - gl.TRIANGLE_STRIP 一系列带状的三角形
 - gl.TRIANGLE_FAN 一系列三角形组成类似扇形的图形
+
+参数`first`指定从哪个顶点开始绘制（整数型）
+
+参数`count`指定绘制需要用到多少个顶点（整数型）
+
+##### gl.drawElements(mode, count, type, offset)
+
+执行着色器，按照`mode`参数指定的方式，根据绑定到`gl.ELEMENT_ARRAY_BUFFER`的缓冲区中的顶点索引值绘制图形。
+
+参数 `mode`同gl.drawArray参数`mode`
+
+参数`count`指定绘制需要用到多少个顶点（整数型）
+
+参数`type`指定索引值数据类型：gl.UNSIGNED_BYTE或gl.UNSIGNED_SHORT
+
+参数`offset`指定索引数组中开始绘制的位置，以字节为单位
+
+我们需要将顶点索引`indices`写入到缓冲区，并绑定到gl.ELEMENT_ARRAY_BUFFER上，其过程类似于调用gl.drawArrays()时将顶点坐标写入缓冲区并将其绑定到gl.ARRAY_BUFFER上的过程。也就是说，可以继续使用gl.bindBuffer()和gl.bufferData()来进行操作，只不过参数target要改为gl.ELEMENT_ARRAY_BUFFER
 
 ## 用js向GLSL中的顶点着色器传输数据
 
