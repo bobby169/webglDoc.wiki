@@ -240,10 +240,56 @@ gl.uniform4f(u_FragColor,rgba[0],rgba[1],rgba[2],rgba[3]);
 
 使用缓冲区对象向顶点着色器传入多个顶点的数据，要下面五个步骤
 1. 创建缓冲区对象 gl.createBuffer()
-2. 绑定缓冲区对象 gl.bindBuffer(target,buffer)
-3. 将数据写入缓冲区对象 gl.bufferData(<target>:gl.ARRAY_BUFFER,<data>:vertices,<usage>:gl.STATIC_DRAW)
-4. 将缓冲区对象分配给一个attribute变量 gl.vertexAttribPointer(location,size,normalized,stride,offset)
+2. 绑定缓冲区对象 gl.bindBuffer(target, buffer)
+3. 将数据写入缓冲区对象 gl.bufferData(target, data, usage)
+4. 将缓冲区对象分配给一个attribute变量 gl.vertexAttribPointer(location, size, type, normalized, stride, offset)
 5. 开启attribute变量 gl.enableVertexAttribArray(location)
+
+#### gl.bindBuffer(target, buffer)
+允许使用buffer表示的缓冲区对象并将其绑定到target表示的目标上
+
+参数`target`表示如下中的一个：
+- gl.ARRAY_BUFFER表示缓冲区对象中包含了顶点的数据
+- gl.ELEMENT_ARRAY_BUFFER表示缓冲区对象中包含了顶点的索引值
+
+参数`buffer`指定之前由gl.createBuffer()返回的待绑定的缓冲区对象
+
+#### gl.bufferData(target, data, usage)
+开辟存储空间，向绑定在target上的缓冲区对象中写入数据data
+
+参数`target`为gl.ARRAY_BUFFER或gl.ELEMENT_ARRAY_BUFFER
+
+参数`data`写入缓冲区对象的数据
+
+参数`usage`表示程序将如何使用存储在缓冲区对象中的数据。该参数将帮助WebGL优化操作，但是就算你传入了错误的值，也不会终止程序（仅仅是降低程序的效率）如下常数：
+
+- gl.STATIC_DRAW只会向缓冲区对象中写入一次数据，但需要绘制很多次
+- gl.STREAM_DRAW只会向缓冲区对象中写入一次数据，然后绘制若干次
+- gl.DYNAMIC_DRAW会向缓冲区对象中多次写入数据，并绘制很多次
+
+
+
+#### gl.vertexAttribPointer(location, size, type, normalized, stride, offset)
+
+将绑定到`gl.ARRAY_BUFFER`的缓冲区对象分配给由`location`指定的`attribute`变量
+
+参数`location`指定待分配`attribute`变量的存储位置
+
+参数`size`指定缓冲区中每个顶点的分量个数据（1到4）。若size比attribute变量需要的分量小，缺失分量将按照与gl.vertexAttrib[1234]f()相同的规则补全。如如，如果size为1，那么第2、3分量自动设为0，第4分量为1
+
+参数`type`用以下类型之一来指定数据格式：
+- gl.UNSIGNED_BYTE 无符号字节，uint8Array
+- gl.SHORT 短整型，Int16Array
+- gl.UNSIGNED_SHORT 无符号短整形，Uint16Array
+- gl.INT 整型，Int32Array
+- gl.UNSIGNED_INT 无符号整形，Uint32Array
+- gl.FLOAT 浮点型，Float32Array
+
+参数`normalize`传入true或false，表明是否将非浮点型的数据归一化到[0,1]或[-1,1]区间
+
+参数`stride`指定相邻两个顶点间的字节数，默认为0
+
+参数`offset`指定缓冲区对象中的偏移量（以字节为单位），即attribute变量从缓冲区中的何处开始存储。如果是从起始位置开始的，offset设为0
 
 #### 类型化数组Float32Array等
 - .get(index) 获取第index个元素值
