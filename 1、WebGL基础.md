@@ -184,7 +184,7 @@ gl.drawArrays(gl.POINTS, 0, 1);
 2. 将attribute变量赋值给gl_Position变量
 3. 向attribute变量传输数据
 
-##### gl.getAttribLocation(program,name)
+##### gl.getAttribLocation(program,name) [**读**]
 获取由name参数指定的attribute变量的存储地址
 
 ##### 参数
@@ -214,13 +214,13 @@ gl.vertexAttrib3f(a_Position,0.0,0.0,0.0); //省略了第4个分量，第4个分
 #### uniform变量（一致的、不变的数据）
 向顶点着色器用attribute变量传数据，不过，只有顶点着色器才能用attribute变量，使用片元着色器时，就要用uniform变量。或者用varying变量
 
-##### gl.getUniformLocation(program,name)
+##### gl.getUniformLocation(program,name) [**读**]
 获取指定名称为uniform变量的存储位置
 
-##### gl.uniform1f(location,v0) // 1为分量参数个数，f为float
-##### gl.uniform2f(location,v0,v1)
-##### gl.uniform3f(location,v0,v1,v2)
-##### gl.uniform4f(location,v0,v1,v2,v3)
+##### gl.uniform1f(location,v0) [**写**] // 1为分量参数个数，f为float
+##### gl.uniform2f(location,v0,v1) [**写**] 
+##### gl.uniform3f(location,v0,v1,v2) [**写**] 
+##### gl.uniform4f(location,v0,v1,v2,v3) [**写**]
 将数据(v0,v1,v2,v3)传输给由location参数指定的uniform变量
 
 ```js
