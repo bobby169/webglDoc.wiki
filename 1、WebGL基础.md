@@ -243,7 +243,7 @@ gl.uniform4f(u_FragColor,rgba[0],rgba[1],rgba[2],rgba[3]);
 1. 创建缓冲区对象 gl.createBuffer()
 2. 绑定缓冲区对象 gl.bindBuffer(target, buffer)
 3. 将数据写入缓冲区对象 gl.bufferData(target, data, usage)
-4. 将缓冲区对象分配给一个attribute变量 gl.vertexAttribPointer(location, size, type, normalized, stride, offset)
+4. 将缓冲区对象分配给一个attribute变量 gl.vertexAttribPointer(location, size, type, normalized, stride, offset)相比gl.vertexAttrib[1234]f系列函数只能一次向attribute变量分配（传输）一值，而gl.vertexAttribPointer可以将所有顶点数据一次性分配
 5. 开启attribute变量 gl.enableVertexAttribArray(location)
 
 #### gl.bindBuffer(target, buffer)
